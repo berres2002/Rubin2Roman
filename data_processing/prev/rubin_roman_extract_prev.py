@@ -197,8 +197,8 @@ def rescale_image(data, wcs, new_pixel_scale_arcsec, order="bilinear"):
 
     # keep reference world coordinate fixed at the same physical location
     new_wcs.wcs.crpix = [
-        (wcs.wcs.crpix[0] -1.0) * factor_x +1.0,
-        (wcs.wcs.crpix[1]-1.0 ) * factor_y+1.0 ,
+        (wcs.wcs.crpix[0] -0.5) * factor_x +0.5,
+        (wcs.wcs.crpix[1]-0.5 ) * factor_y+0.5,
     ]
 
     if wcs.wcs.has_cd():
@@ -380,7 +380,7 @@ def download_roman(coords, filter_roman, rubin_ims, wcs_rubin, fpath=None, split
 
 if __name__ == "__main__":
     # annots = {'path':[], 'img':[]}
-    fpath = '/work/hdd/bfpq/rubin2roman/datasets/open_universe_prev_brightest_gals'
+    fpath = '/work/hdd/bfpq/rubin2roman/datasets/open_universe_prev_random_gals'
     # fpath = '/Users/aberres/Desktop/research/rubin2roman/data/table_demo'
     # coords=[]
     x,y=np.meshgrid(ra_block_centers[2:-2], dec_block_centers[2:-2]) # only use the full 8 by 8 Roman blocks that cover the full Rubin preview area
@@ -392,7 +392,7 @@ if __name__ == "__main__":
     # table = pd.read_csv("roman_rubin_cat_v1.1.2_faint.csv") # read in the Roman Rubin catalog to use for centering cutouts on real sources
     # table = pd.read_csv('/Users/aberres/Desktop/research/rubin2roman/test_galaxy_cat.csv') # smaller table with only 2 sources for testing
     df = pd.read_parquet('/projects/bfpq/rubin2roman/galaxy_10307.parquet')
-    with open('/projects/bfpq/rubin2roman/bright_20000_y_flux_gals_inds.pkl', 'rb') as f:
+    with open('/projects/bfpq/rubin2roman/random_20000_gals_inds.pkl', 'rb') as f:
         inds = pickle.load(f)
         f.close()
     table = df.iloc[inds].reset_index(drop=True) # smaller table with only the brightest 20000 sources in the Rubin preview
