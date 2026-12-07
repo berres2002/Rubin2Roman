@@ -295,7 +295,7 @@ class likelihood:
         y_var=y_var[:,-1][:,np.newaxis] # -1 y band
         self.y_var = torch.from_numpy(y_var)
         self.device = device
-        A_params['y_sum'] = self.y_in.sum()
+        A_params['y_sum'] = self.y_in[0].sum()
         self.A = make_forward_model(**A_params)
         with torch.no_grad():
             jacobian = torch.func.jacrev(lambda a: self.A(a[None]).squeeze(0))(torch.ones(C,H,W,device='cuda', dtype=torch.float32))
