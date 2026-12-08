@@ -70,7 +70,7 @@ def sample(args, d):
     np.random.seed(args.seed + 1 + args.h5_number)
 
     C = 1 if args.single_band else 3
-    print(f'Job {args.h5_number}: stamps {lo}:{hi} of the shuffled test set.')
+    # print(f'Job {args.h5_number}: stamps {lo}:{hi} of the shuffled test set.')
     for i in tqdm(range(len(df_idx))):
         idx = df_idx[i]
         img = np.load(paths[idx])
