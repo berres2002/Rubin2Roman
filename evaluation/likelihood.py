@@ -213,7 +213,7 @@ def make_forward_model(
             pi, pj = wcs_list[i].pixel_shape
             zp = zero_padding
             y = y[..., zp:pi+zp, zp:pj+zp]
-            y = (y/(64**2))*y_sum
+            y = (y/(35**2))*y_sum
             ys.append(y)
         return torch.concat(ys, dim=1)
     return A
